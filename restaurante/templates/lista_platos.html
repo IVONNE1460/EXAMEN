@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Menú de Platos - Restaurante 301{% endblock %}
+
+{% block content %}
+<h1>Menú de Platos</h1>
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr><th>Nombre</th><th>Descripción</th><th>Precio</th><th>Disponible</th></tr>
+    </thead>
+    <tbody>
+        {% for plato in platos %}
+        <tr>
+            <td>{{ plato.nombre }}</td>
+            <td>{{ plato.descripcion }}</td>
+            <td>${{ plato.precio }}</td>
+            <td>{% if plato.disponible %}Sí{% else %}No{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No hay platos registrados en el Restaurante 301.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

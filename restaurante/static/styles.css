@@ -1,0 +1,19 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+h1 {
+    color: #343a40;
+    border-bottom: 3px solid #ffc107;
+    padding-bottom: 8px;
+}
+
+.table thead {
+    background-color: #212529;
+    color: #fff;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #fff3cd;
+}

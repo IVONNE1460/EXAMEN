@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Bebidas - Restaurante 301{% endblock %}
+
+{% block content %}
+<h1>Bebidas</h1>
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr><th>Nombre</th><th>Precio</th><th>¿Alcohol?</th></tr>
+    </thead>
+    <tbody>
+        {% for bebida in bebidas %}
+        <tr>
+            <td>{{ bebida.nombre }}</td>
+            <td>${{ bebida.precio }}</td>
+            <td>{% if bebida.es_alcoholica %}Sí{% else %}No{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No hay bebidas registradas en el Restaurante 301.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
